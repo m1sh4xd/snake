@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🐍 Slither Arena - Multiplayer Snake Game</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Main Menu -->
+  <div id="menu" class="screen active">
+    <div class="menu-container">
+      <h1 class="game-title">
+        <span class="title-icon">🐍</span>
+        SLITHER ARENA
+        <span class="title-icon">🐍</span>
+      </h1>
+      <p class="subtitle">Multiplayer Snake Battle</p>
+      
+      <div class="menu-section">
+        <label for="nickname">Your Nickname</label>
+        <input type="text" id="nickname" maxlength="20" placeholder="Enter nickname..." autocomplete="off">
+      </div>
+      
+      <div class="menu-section">
+        <label>Choose Your Snake</label>
+        <div id="skin-selector" class="skin-selector">
+          <!-- Skins will be populated by JS -->
+        </div>
+      </div>
+      
+      <div class="menu-buttons">
+        <button id="btn-play" class="btn btn-primary">
+          <span class="btn-icon">🎮</span> Quick Play
+        </button>
+        <button id="btn-create" class="btn btn-secondary">
+          <span class="btn-icon">➕</span> Create Room
+        </button>
+        <button id="btn-join" class="btn btn-secondary">
+          <span class="btn-icon">🚪</span> Join Room
+        </button>
+      </div>
+      
+      <div id="join-form" class="join-form hidden">
+        <input type="text" id="room-code" maxlength="6" placeholder="Enter room code..." autocomplete="off">
+        <button id="btn-join-confirm" class="btn btn-accent">Join</button>
+      </div>
+      
+      <div class="menu-footer">
+        <p>Use mouse to steer • Hold click or SPACE to boost</p>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Game Screen -->
+  <div id="game-screen" class="screen">
+    <canvas id="game-canvas"></canvas>
+    
+    <!-- HUD -->
+    <div id="hud">
+      <!-- Room Code -->
+      <div id="room-info" class="hud-panel top-left">
+        <span class="label">Room:</span>
+        <span id="room-code-display" class="value"></span>
+        <button id="btn-copy-code" class="btn-small" title="Copy room code">📋</button>
+      </div>
+      
+      <!-- Player Score -->
+      <div id="score-display" class="hud-panel top-center">
+        <span id="player-score">0</span>
+        <span class="label">Score</span>
+      </div>
+      
+      <!-- Leaderboard -->
+      <div id="leaderboard" class="hud-panel top-right">
+        <h3>🏆 Leaderboard</h3>
+        <ol id="leaderboard-list">
+          <!-- Populated by JS -->
+        </ol>
+      </div>
+      
+      <!-- Mini Map -->
+      <div id="minimap-container" class="hud-panel bottom-right">
+        <canvas id="minimap"></canvas>
+      </div>
+      
+      <!-- Chat -->
+      <div id="chat-container" class="hud-panel bottom-left">
+        <div id="chat-messages"></div>
+        <div id="chat-input-container">
+          <input type="text" id="chat-input" placeholder="Press Enter to chat..." maxlength="200" autocomplete="off">
+        </div>
+      </div>
+      
+      <!-- Controls Info -->
+      <div id="controls-info" class="hud-panel bottom-center">
+        <span>🖱️ Move</span>
+        <span>⚡ SPACE/Click to Boost</span>
+        <span>💬 ENTER to Chat</span>
+      </div>
+    </div>
+    
+    <!-- Death Screen -->
+    <div id="death-screen" class="overlay hidden">
+      <div class="overlay-content">
+        <h2>💀 You Died!</h2>
+        <p id="death-message"></p>
+        <p>Final Score: <span id="final-score">0</span></p>
+        <button id="btn-respawn" class="btn btn-primary">
+          <span class="btn-icon">🔄</span> Respawn
+        </button>
+        <button id="btn-quit" class="btn btn-secondary">
+          <span class="btn-icon">🚪</span> Leave Game
+        </button>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Loading Screen -->
+  <div id="loading-screen" class="screen">
+    <div class="loading-content">
+      <div class="spinner"></div>
+      <p>Connecting...</p>
+    </div>
+  </div>
+  
+  <!-- Error Modal -->
+  <div id="error-modal" class="modal hidden">
+    <div class="modal-content">
+      <h3>⚠️ Error</h3>
+      <p id="error-message"></p>
+      <button id="btn-error-close" class="btn btn-primary">OK</button>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/shared/constants.js"></script>
+  <script src="js/Audio.js"></script>
+  <script src="js/Network.js"></script>
+  <script src="js/Input.js"></script>
+  <script src="js/Renderer.js"></script>
+  <script src="js/MiniMap.js"></script>
+  <script src="js/Chat.js"></script>
+  <script src="js/UI.js"></script>
+  <script src="js/Game.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
